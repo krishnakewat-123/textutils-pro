@@ -1,5 +1,25 @@
+# Virtual Environment
 venv/
+env/
+
+# Python cache
 __pycache__/
-db.sqlite3
 *.pyc
+*.pyo
+
+# Database
+db.sqlite3
+
+# Environment variables (secrets)
 .env
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
