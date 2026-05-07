@@ -1,0 +1,363 @@
+<!-- templates/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TextUtils Pro</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+            color:white;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:25px;
+            padding:40px;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:35px;
+        }
+
+        .title h1{
+            font-size:48px;
+            font-weight:700;
+            background:linear-gradient(to right,#38bdf8,#60a5fa,#818cf8);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .title p{
+            margin-top:10px;
+            color:#cbd5e1;
+            font-size:17px;
+        }
+
+        textarea{
+            width:100%;
+            height:260px;
+            border:none;
+            outline:none;
+            resize:none;
+            border-radius:18px;
+            padding:22px;
+            font-size:18px;
+            line-height:1.6;
+            background:#0f172a;
+            color:white;
+            border:2px solid transparent;
+            transition:0.3s;
+        }
+
+        textarea:focus{
+            border:2px solid #38bdf8;
+            box-shadow:0 0 20px rgba(56,189,248,0.4);
+        }
+
+        .options{
+            margin-top:30px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+            gap:18px;
+        }
+
+        .option-card{
+            background:rgba(255,255,255,0.08);
+            padding:18px;
+            border-radius:16px;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .option-card:hover{
+            transform:translateY(-5px);
+            background:rgba(255,255,255,0.12);
+        }
+
+        .radio-group{
+            display:flex;
+            align-items:center;
+            gap:14px;
+        }
+
+        .radio-group input[type="radio"]{
+            width:22px;
+            height:22px;
+            accent-color:#38bdf8;
+            cursor:pointer;
+        }
+
+        .radio-group label{
+            font-size:16px;
+            cursor:pointer;
+            color:#f1f5f9;
+            font-weight:500;
+        }
+
+        .btn-area{
+            display:flex;
+            justify-content:center;
+            margin-top:35px;
+        }
+
+        .btn{
+            padding:16px 40px;
+            border:none;
+            outline:none;
+            border-radius:14px;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            color:white;
+            background:linear-gradient(135deg,#0ea5e9,#2563eb);
+            transition:0.3s;
+            box-shadow:0 8px 25px rgba(37,99,235,0.4);
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+            box-shadow:0 10px 30px rgba(37,99,235,0.6);
+        }
+
+        .stats{
+            margin-top:35px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:20px;
+        }
+
+        .stat-box{
+            background:#0f172a;
+            padding:22px;
+            border-radius:18px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-box h2{
+            font-size:34px;
+            color:#38bdf8;
+            margin-bottom:8px;
+        }
+
+        .stat-box p{
+            color:#cbd5e1;
+            font-size:15px;
+        }
+
+        .footer{
+            margin-top:35px;
+            text-align:center;
+            color:#94a3b8;
+            font-size:15px;
+        }
+
+        @media(max-width:768px){
+
+            .container{
+                padding:25px;
+            }
+
+            .title h1{
+                font-size:36px;
+            }
+
+            textarea{
+                height:220px;
+                font-size:16px;
+            }
+
+            .btn{
+                width:100%;
+            }
+
+        }
+        .name{
+            font-size:20px;
+            font-weight:700;
+            background:linear-gradient(to right,#38bdf8,#818cf8,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            text-shadow:0 0 20px rgba(56,189,248,0.7);
+            letter-spacing:1px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="title">
+
+            <h1>TextUtils Pro</h1>
+
+            <p>Smart Text Manipulation Tool using Django & Python</p>
+
+        </div>
+
+        <form action="/analyze/" method="get">
+
+            <textarea
+                name="text"
+                placeholder="Enter your text here..."
+            ></textarea>
+
+            <div class="options">
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="removepunc" id="removepunc">
+                        <label for="removepunc">
+                            Remove Punctuation
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="fullcaps" id="fullcaps">
+                        <label for="fullcaps">
+                            Convert To UPPERCASE
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="newlineremover" id="newlineremover">
+                        <label for="newlineremover">
+                            Replace New Lines With Spaces
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="extraspaceremover" id="extraspaceremover">
+                        <label for="extraspaceremover">
+                            Remove Extra Spaces
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="capitalize" id="capitalize">
+                        <label for="capitalize">
+                            Capitalize Text
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="charcount" id="charcount">
+                        <label for="charcount">
+                            Count Characters
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="wordcount" id="wordcount">
+                        <label for="wordcount">
+                            Count Words
+                        </label>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="radio-group">
+                        <input type="radio" name="operation" value="reversetext" id="reversetext">
+                        <label for="reversetext">
+                            Reverse Text
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="btn-area">
+
+                <button type="submit" class="btn">
+
+                    Analyze Text
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="stats">
+
+            <div class="stat-box">
+
+                <h2>100%</h2>
+
+                <p>Responsive Design</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2>Fast</h2>
+
+                <p>Optimized UI Experience</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2>Modern</h2>
+
+                <p>Glassmorphism Interface</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+
+            <div class="footer">
+
+                Made with 
+                <span class="name">
+                    Krishna ❤️
+                </span> 
+                using HTML, CSS & Django
+            
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
