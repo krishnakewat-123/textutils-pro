@@ -16,7 +16,7 @@ def analyze(request):
 
     if operation is None:
 
-        return HttpResponse("Please Select One Operation")
+        return render(request, "error.html")
 
     analyzed = ""
     purpose = ""
