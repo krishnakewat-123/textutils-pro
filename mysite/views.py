@@ -13,6 +13,9 @@ def analyze(request):
     text = request.GET.get('text', 'default')
     #getting the operation value
     operation = request.GET.get('operation')
+    if text == "":
+    
+        return render(request, 'notext.html')
 
     if operation is None:
 

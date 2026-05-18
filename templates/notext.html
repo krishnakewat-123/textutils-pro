@@ -1,0 +1,158 @@
+<!-- templates/notext.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Text | TextUtils Pro</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#081225,#172033,#2f3b52);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            color:white;
+        }
+
+        .container{
+            width:100%;
+            max-width:700px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:24px;
+            padding:40px 30px;
+            text-align:center;
+            box-shadow:0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        h1{
+            font-size:52px;
+            margin-bottom:12px;
+
+            background:linear-gradient(to right,#38bdf8,#60a5fa,#818cf8);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        h2{
+            font-size:26px;
+            margin-bottom:14px;
+            color:#f8fafc;
+        }
+
+        p{
+            color:#cbd5e1;
+            font-size:15px;
+            line-height:1.8;
+            margin-bottom:28px;
+        }
+
+        .notice{
+            background:rgba(255,255,255,0.05);
+            border-radius:18px;
+            padding:22px;
+            margin-bottom:30px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .notice h3{
+            color:#38bdf8;
+            margin-bottom:10px;
+            font-size:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            text-decoration:none;
+            background:linear-gradient(135deg,#0ea5e9,#2563eb);
+            color:white;
+            padding:14px 32px;
+            border-radius:12px;
+            font-weight:600;
+            transition:0.3s;
+            box-shadow:0 8px 24px rgba(37,99,235,0.35);
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        .footer{
+            margin-top:28px;
+            color:#94a3b8;
+            font-size:13px;
+        }
+
+        .name{
+            font-weight:700;
+
+            background:linear-gradient(to right,#38bdf8,#818cf8,#ec4899);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Oops!</h1>
+
+        <h2>No Text Entered</h2>
+
+        <p>
+
+            Please enter some text inside the textarea
+            before analyzing your content.
+
+        </p>
+
+        <div class="notice">
+
+            <h3>Notice</h3>
+
+            <p>
+
+                Add text first, then select any operation
+                like uppercase, word count, reverse text, etc.
+
+            </p>
+
+        </div>
+
+        <a href="/" class="btn">
+
+            ← Back To Home
+
+        </a>
+
+        <div class="footer">
+
+            Made with
+            <span class="name">Krishna ❤️</span>
+            using HTML, CSS (Bootstrap) & Python (Django)
+
+        </div>
+
+    </div>
+
+</body>
+</html>
